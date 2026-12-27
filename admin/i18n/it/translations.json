@@ -30,7 +30,9 @@
     "deConz Version": "versione deConz",
     "deConz adapter settings": "deConz adapter settings",
     "error creating API key": "error creating API key",
-    "link button not pressed": "Please first click on \"Unlock Gateway\" in the web app",
+    "link button not pressed": "pulsante di collegamento non premuto",
     "Hide switch groups": "Nascondi gruppi di commutazione",
-    "Hide virtual sensors": "Nascondi sensori virtuali"
+    "Hide virtual sensors": "Nascondi sensori virtuali",
+    "Username": "Nome utente",
+    "Password": "Password"
 }

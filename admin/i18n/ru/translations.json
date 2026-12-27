@@ -32,5 +32,7 @@
     "error creating API key": "ошибка создания ключа API",
     "link button not pressed": "Сначала нажмите «Разблокировать шлюз» в веб-приложении.",
     "Hide switch groups": "Скрыть группы переключателей",
-    "Hide virtual sensors": "Скрыть виртуальные датчики"
+    "Hide virtual sensors": "Скрыть виртуальные датчики",
+    "Username": "Имя пользователя",
+    "Password": "Пароль"
 }

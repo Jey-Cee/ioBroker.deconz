@@ -40,11 +40,11 @@ class deconz extends utils.Adapter {
             ws = null;
         }
         if (reconnect !== null) {
-            clearTimeout(reconnect);
+            adapter.clearTimeout(reconnect);
             reconnect = null;
         }
         if (reconnectTimeout !== null) {
-            clearTimeout(reconnectTimeout);
+            adapter.clearTimeout(reconnectTimeout);
             reconnectTimeout = null;
         }
         this.setState('info.connection', { val: false, ack: true });
@@ -77,11 +77,11 @@ class deconz extends utils.Adapter {
                     if (state.lc !== alive_ts) {
                         alive_ts = state.lc;
                         if (reconnect !== null) {
-                            clearTimeout(reconnect);
+                            adapter.clearTimeout(reconnect);
                             reconnect = null;
                         }
                         if (reconnectTimeout !== null) {
-                            clearTimeout(reconnectTimeout);
+                            adapter.clearTimeout(reconnectTimeout);
                             reconnectTimeout = null;
                         }
                         if (ws !== null) {
@@ -555,7 +555,7 @@ function autoDiscovery() {
                     },
                 });
                 // found_deconz = true;
-                clearTimeout(wait);
+                adapter.clearTimeout(wait);
                 discovery.close();
             }
         }
@@ -563,7 +563,7 @@ function autoDiscovery() {
 
     discovery.listen('', _error => {
         discovery.search({ st: 'ssdp:all' });
-        wait = setTimeout(() => {
+        wait = adapter.setTimeout(() => {
             adapter.log.warn(
                 'Unable to find deConz by broadcast, establishing Websocket without monitoring the connection state. This usually happens when you are using a VLAN or installed deConz in a container.',
             );
@@ -682,10 +682,10 @@ async function deleteAPIkey() {
 const WebSocket = require('ws');
 
 function autoReconnect(_host, _port) {
-    clearTimeout(reconnect);
+    adapter.clearTimeout(reconnect);
     reconnect = null;
     reconnectCount = 0;
-    reconnect = setTimeout(() => {
+    reconnect = adapter.setTimeout(() => {
         if (ws !== null) {
             ws.terminate();
             ws = null;
@@ -701,7 +701,7 @@ async function getAutoUpdates() {
 
     if (user !== null && host !== null && port !== null) {
         if (reconnectTimeout !== null) {
-            clearTimeout(reconnectTimeout);
+            adapter.clearTimeout(reconnectTimeout);
             reconnectTimeout = null;
         }
 
@@ -735,7 +735,7 @@ async function getAutoUpdates() {
             adapter.log.info(
                 `Next websocket connection attempt in ${timeout / 1000} seconds (attempt ${reconnectCount})`,
             );
-            reconnectTimeout = setTimeout(async () => {
+            reconnectTimeout = adapter.setTimeout(async () => {
                 await getAutoUpdates();
             }, timeout);
         });
@@ -843,7 +843,7 @@ async function getAutoUpdates() {
                                                     val: state[obj],
                                                     ack: true,
                                                 });
-                                                setTimeout(() => {
+                                                adapter.setTimeout(() => {
                                                     adapter.setState(`Sensors.${id}` + '.' + 'buttonpressed', {
                                                         val: 0,
                                                         ack: true,
@@ -2143,7 +2143,7 @@ async function setLightState(parameters, lightId, stateId, callback) {
                     });
                     if (Object.keys(retryParameters).length > 0) {
                         adapter.log.warn(`Gateway busy! Retry: ${JSON.stringify(retryParameters)}`);
-                        setTimeout(function () {
+                        adapter.setTimeout(function () {
                             setLightState(JSON.stringify(retryParameters), lightId, stateId, callback);
                         }, 1000);
                     }
@@ -2451,30 +2451,23 @@ function UTCtoLocal(timeString) {
         const raw = String(timeString).trim();
         const hasTz = /(?:Z|[+-]\d{2}:\d{2})$/.test(raw);
         const normalized = hasTz ? raw : `${raw}Z`;
-        let jsT = Date.parse(normalized);
+        const jsT = Date.parse(normalized);
 
         if (!Number.isFinite(jsT)) {
             adapter.log.warn(`UTCtoLocal: invalid timestamp value "${raw}", returning as-is`);
             return raw;
         }
 
-        let d = new Date();
-        let n = d.getTimezoneOffset();
+        // Use the offset of the timestamp itself (DST aware) and keep it in the string,
+        // so the value reads as local time and still parses to the correct instant.
+        const offsetMinutes = -new Date(jsT).getTimezoneOffset();
+        const sign = offsetMinutes >= 0 ? '+' : '-';
+        const absOffset = Math.abs(offsetMinutes);
+        const hours = String(Math.floor(absOffset / 60)).padStart(2, '0');
+        const minutes = String(absOffset % 60).padStart(2, '0');
+        const localWallClock = new Date(jsT + offsetMinutes * 60 * 1000).toISOString().slice(0, -1);
 
-        let local;
-
-        if (Math.sign(n) === -1) {
-            n = Math.abs(n);
-            let offset = n * 60 * 1000;
-
-            local = jsT + offset;
-        } else {
-            let offset = n * 60 * 1000;
-
-            local = jsT - offset;
-        }
-
-        return new Date(local).toISOString();
+        return `${localWallClock}${sign}${hours}:${minutes}`;
     }
     return timeString;
 }
@@ -2557,7 +2550,7 @@ async function buttonEvents(id, event) {
                 ack: true,
             })
             .then(_results => {
-                setTimeout(() => {
+                adapter.setTimeout(() => {
                     adapter.setState(`${id}.${button}.${state}`, {
                         val: false,
                         ack: true,
@@ -3364,16 +3357,37 @@ async function SetObjectAndState(id, name, type, stateName, value) {
         common: objCommon,
         native: {},
     });
+    if (value !== null && typeof value === 'object') {
+        // complex attributes (e.g. gradient of Hue gradient light strips) cannot be stored as is
+        value = JSON.stringify(value);
+    }
     if (value !== null) {
         adapter.setState(`${type}.${id}` + `.${stateName}`, {
             val: value,
             ack: true,
         });
     }
+
+    if (stateName === 'reachable') {
+        // typedetector needs indicator.maintenance.unreach, keep 'reachable' for compatibility
+        await adapter.setObjectNotExistsAsync(`${type}.${id}.unreachable`, {
+            type: 'state',
+            common: {
+                name: `${name} unreachable`,
+                type: 'boolean',
+                role: 'indicator.maintenance.unreach',
+                read: true,
+                write: false,
+            },
+            native: {},
+        });
+        if (value !== null && value !== undefined) {
+            adapter.setState(`${type}.${id}.unreachable`, { val: !value, ack: true });
+        }
+    }
 }
 
-// @ts-expect-error parent is a valid property on module
-if (module.parent) {
+if (require.main !== module) {
     module.exports = options => new deconz(options);
 } else {
     // or start the instance directly
