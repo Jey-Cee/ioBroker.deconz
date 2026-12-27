@@ -32,5 +32,7 @@
     "error creating API key": "Erro ao criar chave API",
     "link button not pressed": "Clique primeiro em \"Unlock Gateway\" no aplicativo da web",
     "Hide switch groups": "Ocultar grupos de troca",
-    "Hide virtual sensors": "Ocultar sensores virtuais"
+    "Hide virtual sensors": "Ocultar sensores virtuais",
+    "Username": "Nome de usuário",
+    "Password": "Senha"
 }

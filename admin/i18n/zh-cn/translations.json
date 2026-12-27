@@ -32,5 +32,7 @@
     "error creating API key": "创建 API 密钥时出错",
     "link button not pressed": "请先点击网络应用程序中的“解锁网关”",
     "Hide switch groups": "隱藏開關組",
-    "Hide virtual sensors": "隱藏虛擬感測器"
+    "Hide virtual sensors": "隱藏虛擬感測器",
+    "Username": "用户名",
+    "Password": "密码"
 }

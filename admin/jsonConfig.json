@@ -22,7 +22,7 @@
       "lg": 2,
       "md": 2,
       "sm": 6,
-      "xs": 6
+      "xs": 12
     },
     "websocketport": {
       "label": "Websocket port",
@@ -34,7 +34,7 @@
       "lg": 2,
       "md": 2,
       "sm": 6,
-      "xs": 6
+      "xs": 12
     },
     "_header1": {
       "newLine": true,

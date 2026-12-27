@@ -32,5 +32,7 @@
     "error creating API key": "Fehler beim API key erstellen",
     "link button not pressed": "Bitte zuerst \"Unlock Gateway\" in der Web App Klicken",
     "Hide switch groups": "Schaltergruppen ausblenden",
-    "Hide virtual sensors": "Virtuelle Sensoren ausblenden"
+    "Hide virtual sensors": "Virtuelle Sensoren ausblenden",
+    "Username": "Benutzername",
+    "Password": "Passwort"
 }
