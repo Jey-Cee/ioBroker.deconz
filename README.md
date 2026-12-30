@@ -425,4 +425,4 @@ Examples:
 ## License
 Apache-2.0, see [LICENSE](LICENSE)
 
-Copyright (c) 2017-2026 Jey Cee jey-cee@live.com
+Copyright (c) 2017-2027 Jey Cee jey-cee@live.com
