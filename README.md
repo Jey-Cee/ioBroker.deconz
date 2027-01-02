@@ -10,7 +10,7 @@
 ## Notice
 No Support for Beta Versions of deCONZ
 
-Connects to deCONZ REST-API software developed by dresden-elektronik. This software aims to be a universal ZigBee Gateway solution, using hardware from dresden-elektronik the ConBee(X) USB stick and RaspBee(X) a modul for the Raspberry Pi.
+Connects to deCONZ REST-API software developed by dresden-elektronik. This software aims to be a universal ZigBee Gateway solution, using hardware from dresden-elektronik the ConBee(X) USB stick and RaspBee(X) a module for the Raspberry Pi.
 
 
 You must first link to deCONZ.
@@ -25,7 +25,7 @@ You must first link to deCONZ.
 * Sensors
 
 #### Send more than one command at the same time
-For this purpose there is a object called "action".
+For this purpose there is an object called "action".
 
 Examples:
 
@@ -49,6 +49,8 @@ Examples:
 - (Skeletor-ai) #551: new state `unreachable` (role `indicator.maintenance.unreach`) next to every `reachable` state
 - (Skeletor-ai) Fix repository checker findings (object roles, translations, jsonConfig, README, CI on Windows, testing-action-check v2), use adapter timers
 - (Skeletor-ai) Updated dependencies (@iobroker/testing 6, adapter-core 3.5.0)
+- (@Apollon77) Revised all texts and the translations
+
 ### 1.7.13 (2026-11-03)
 * chore(deps-dev): bump follow-redirects from 1.16.0 to 1.16.2
 * chore(deps-dev): bump @types/node from 25.9.8 to 25.9.9
