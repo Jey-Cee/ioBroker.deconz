@@ -2,6 +2,7 @@
 
 const utils = require('@iobroker/adapter-core'); // Get common adapter utils
 let SSDP = require('./lib/ssdp.js');
+const { hideApiKeys } = require('./lib/hide-api-keys.js');
 
 let adapter;
 
@@ -403,12 +404,12 @@ class deconz extends utils.Adapter {
         if (obj) {
             switch (obj.command) {
                 case 'createAPIkey':
-                    createAPIkey(obj.message.host, obj.message.credentials, res => {
+                    createAPIkey(obj.message, res => {
                         if (obj.callback) {
                             this.sendTo(
                                 obj.from,
                                 obj.command,
-                                { native: { user: JSON.stringify(res.message).replace(/"/g, '') } },
+                                res.error ? { error: res.error } : { native: { user: res.message } },
                                 obj.callback,
                             );
                         }
@@ -508,7 +509,7 @@ async function main() {
             }
             if (Object.keys(update).length > 0) {
                 adapter.log.info(
-                    `Migrating gateway config from Gateway_info to adapter config: ${JSON.stringify(update)}`,
+                    `Migrating gateway config from Gateway_info to adapter config: ${Object.keys(update).join(', ')}`,
                 );
                 await adapter.extendForeignObjectAsync(`system.adapter.${adapter.namespace}`, { native: update });
                 // Update in-memory config so the current startup works without restart
@@ -594,17 +595,17 @@ function heartbeat() {
     });
 }
 
-async function createAPIkey(host, credentials, callback) {
+async function createAPIkey({ host, port, credentials }, callback) {
     let auth;
 
-    if (credentials !== null) {
+    if (credentials) {
         auth = Buffer.from(credentials).toString('base64');
     } else {
         auth = 'ZGVsaWdodDpkZWxpZ2h0';
     }
 
     let options = {
-        url: `http://${host}:${adapter.config.port}/api`,
+        url: `http://${host}:${port || adapter.config.port}/api`,
         method: 'POST',
         headers: {
             'Content-Type': 'text/plain;charset=UTF-8',
@@ -612,7 +613,6 @@ async function createAPIkey(host, credentials, callback) {
             'Content-Length': Buffer.byteLength('{"devicetype": "ioBroker"}'),
         },
     };
-    adapter.log.debug(`${host} auth: ${auth}`);
     try {
         const { res, body } = await doRequest(options.url, {
             ...options,
@@ -621,9 +621,9 @@ async function createAPIkey(host, credentials, callback) {
         adapter.log.info(`STATUS: ${JSON.stringify(res)}`);
         if (res.statusCode === 403) {
             callback({ error: 101, message: 'Unlock Key not pressed' });
-        } else if (await logging(res, body, 'create API key')) {
+        } else if (await logging(res, hideApiKeys(body), 'create API key')) {
             const apiKey = JSON.parse(body);
-            adapter.log.info(JSON.stringify(apiKey[0]['success']['username']));
+            adapter.log.info('API key created');
             callback({ error: 0, message: apiKey[0]['success']['username'] });
             getConfig();
         }
@@ -940,7 +940,7 @@ async function getConfig() {
 
         try {
             const { res, body } = await doRequest(options.url, options);
-            if (await logging(res, body, ' get config')) {
+            if (await logging(res, hideApiKeys(body), ' get config')) {
                 let gateway = JSON.parse(body);
                 adapter.log.info(`deConz Version: ${gateway['swversion']}; API version: ${gateway['apiversion']}`);
 
