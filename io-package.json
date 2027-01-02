@@ -9,12 +9,12 @@
         "ru": "Изменения:\n* chore(deps-dev): bump follow-redirects from 1.16.0 to 1.16.2\n* chore(deps-dev): bump @types/node from 25.9.8 to 25.9.9",
         "pt": "Alterações:\n* chore(deps-dev): bump follow-redirects from 1.16.0 to 1.16.2\n* chore(deps-dev): bump @types/node from 25.9.8 to 25.9.9",
         "nl": "Wijzigingen:\n* chore(deps-dev): bump follow-redirects from 1.16.0 to 1.16.2\n* chore(deps-dev): bump @types/node from 25.9.8 to 25.9.9",
-        "fr": "Modifications:\n* chore(deps-dev): bump follow-redirects from 1.16.0 to 1.16.2\n* chore(deps-dev): bump @types/node from 25.9.8 to 25.9.9",
+        "fr": "Modifications :\n* chore(deps-dev): bump follow-redirects from 1.16.0 to 1.16.2\n* chore(deps-dev): bump @types/node from 25.9.8 to 25.9.9",
         "it": "Modifiche:\n* chore(deps-dev): bump follow-redirects from 1.16.0 to 1.16.2\n* chore(deps-dev): bump @types/node from 25.9.8 to 25.9.9",
         "es": "Cambios:\n* chore(deps-dev): bump follow-redirects from 1.16.0 to 1.16.2\n* chore(deps-dev): bump @types/node from 25.9.8 to 25.9.9",
         "pl": "Zmiany:\n* chore(deps-dev): bump follow-redirects from 1.16.0 to 1.16.2\n* chore(deps-dev): bump @types/node from 25.9.8 to 25.9.9",
         "uk": "Зміни:\n* chore(deps-dev): bump follow-redirects from 1.16.0 to 1.16.2\n* chore(deps-dev): bump @types/node from 25.9.8 to 25.9.9",
-        "zh-cn": "变更:\n* chore(deps-dev): bump follow-redirects from 1.16.0 to 1.16.2\n* chore(deps-dev): bump @types/node from 25.9.8 to 25.9.9"
+        "zh-cn": "变更：\n* chore(deps-dev): bump follow-redirects from 1.16.0 to 1.16.2\n* chore(deps-dev): bump @types/node from 25.9.8 to 25.9.9"
       },
       "1.7.12": {
         "en": "* chore(deps-dev): bump @grpc/grpc-js from 1.14.3 to 1.14.5\n* chore(deps-dev): bump axios from 1.18.1 to 1.20.0\n* chore(deps-dev): bump @types/node from 25.9.5 to 25.9.8\n* chore(deps-dev): bump js-yaml from 4.3.1 to 4.3.2\n* chore(deps-dev): bump browserslist from 4.28.2 to 4.28.8\n* chore(deps-dev): bump @humanfs/node from 0.16.7 to 0.16.8",
@@ -109,17 +109,17 @@
       "zh-cn": "deConz ZigBee"
     },
     "desc": {
-      "en": "Connects to the deConz Software that is an gateway solution for ZigBee. deConz works with ConBee USB stick and RaspBee modul for Raspberry Pi which is also from Dresden-Elektronik.",
-      "de": "Verbindet sich mit der deConz-Software, die eine Gateway-Lösung für ZigBee ist. deConz arbeitet mit dem ConBee USB Stick und dem RaspBee Modul für den Raspberry Pi, die ebenfalls von Dresden-Elektronik sind.",
-      "ru": "Подключается к программному обеспечению deConz, которое является шлюзовым решением для ZigBee. deConz работает с ConBee и RaspBee, который также из Дрездена-Электроника.",
-      "pt": "Conecta ao software deConz que é uma solução de gateway para o ZigBee. DeConz trabalha com o conwee USB stick e RaspBee modul para Raspberry Pi que também é de Dresden-Elektronik.",
-      "nl": "Maakt verbinding met de deConz-software die een gateway-oplossing is voor ZigBee. deConz werkt met ConBee USB-stick en RaspBee-module voor Raspberry Pi, die ook van Dresden-Elektronik is.",
-      "fr": "Se connecte au logiciel deConz qui est une solution de passerelle pour ZigBee. deConz fonctionne avec la clé USB ConBee et le module RaspBee pour Raspberry Pi, également de Dresden-Elektronik.",
-      "it": "Si collega al software deConz che è una soluzione gateway per ZigBee. deConz funziona con ConBee USB stick e RaspBee modul per Raspberry Pi, anch'esso di Dresden-Elektronik.",
-      "es": "Se conecta al software deConz que es una solución de puerta de enlace para ZigBee. deConz funciona con el dispositivo USB ConBee y el módulo RaspBee para Raspberry Pi, que también es de Dresden-Elektronik.",
-      "pl": "Łączy się z oprogramowaniem deConz, które jest rozwiązaniem bramkowym dla ZigBee. deConz współpracuje z pamięcią USB ConBee i modułem RaspBee dla Raspberry Pi, który jest również z firmy Dresden-Elektronik.",
-      "uk": "Підключається до програми deConz, яка є розчином для шлюзу ZigBee. DeConz працює з ConBee USB палицею і RaspBee модул для Малина Пі, який також від Dresden-Elonik.",
-      "zh-cn": "deConz与ConBee USB棒和Raspberry Pi的RaspBee模块一起使用，后者也是来自Dresden-Elektronik。"
+      "en": "Connects to the deConz software, a gateway solution for ZigBee. deConz works with the ConBee USB stick and the RaspBee module for the Raspberry Pi, both also from Dresden-Elektronik.",
+      "de": "Verbindet sich mit der deConz-Software, einer Gateway-Lösung für ZigBee. deConz arbeitet mit dem ConBee-USB-Stick und dem RaspBee-Modul für den Raspberry Pi, beide ebenfalls von Dresden-Elektronik.",
+      "ru": "Подключается к программе deConz — шлюзовому решению для ZigBee. deConz работает с USB-стиком ConBee и модулем RaspBee для Raspberry Pi, которые также выпускает Dresden-Elektronik.",
+      "pt": "Conecta-se ao software deConz, uma solução de gateway para ZigBee. O deConz funciona com o pendrive USB ConBee e o módulo RaspBee para Raspberry Pi, ambos também da Dresden-Elektronik.",
+      "nl": "Maakt verbinding met de deConz-software, een gatewayoplossing voor ZigBee. deConz werkt met de ConBee-USB-stick en de RaspBee-module voor de Raspberry Pi, beide ook van Dresden-Elektronik.",
+      "fr": "Se connecte au logiciel deConz, une solution de passerelle pour ZigBee. deConz fonctionne avec la clé USB ConBee et le module RaspBee pour Raspberry Pi, tous deux également de Dresden-Elektronik.",
+      "it": "Si collega al software deConz, una soluzione gateway per ZigBee. deConz funziona con la chiavetta USB ConBee e il modulo RaspBee per Raspberry Pi, entrambi di Dresden-Elektronik.",
+      "es": "Se conecta al software deConz, una solución de puerta de enlace para ZigBee. deConz funciona con el stick USB ConBee y el módulo RaspBee para Raspberry Pi, ambos también de Dresden-Elektronik.",
+      "pl": "Łączy się z oprogramowaniem deConz, rozwiązaniem bramki dla ZigBee. deConz współpracuje z kluczem USB ConBee i modułem RaspBee dla Raspberry Pi, oba również od firmy Dresden-Elektronik.",
+      "uk": "Підключається до програми deConz — шлюзового рішення для ZigBee. deConz працює з USB-стиком ConBee і модулем RaspBee для Raspberry Pi, які також випускає Dresden-Elektronik.",
+      "zh-cn": "连接到 deConz 软件，这是一款 ZigBee 网关解决方案。deConz 可与 ConBee USB 棒和用于 Raspberry Pi 的 RaspBee 模块配合使用，二者同样来自 Dresden-Elektronik。"
     },
     "authors": [
       "Jey Cee <jey-cee@live.com>"
