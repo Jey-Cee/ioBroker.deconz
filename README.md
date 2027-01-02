@@ -44,6 +44,8 @@ Examples:
 ## Changelog
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22 now
+- (AdamT77) Fix #561: the Phoscon login and the API keys are not written to the log anymore; "Create API key" without login data sends the default login
+- (AdamT77) Fix #562: "Create API key" uses the port of the dialog and shows an error instead of writing it into the "API key" field
 - (Skeletor-ai) Fix #544: `lastupdated` is local time with its real UTC offset (e.g. `2026-11-09T19:37:06.992+01:00`) instead of local time with a `Z` suffix; the offset of the timestamp itself is used (DST aware)
 - (Skeletor-ai) Fix #526: object values (e.g. `gradient` of Hue gradient light strips) are stored as JSON string instead of logging a type warning
 - (Skeletor-ai) #551: new state `unreachable` (role `indicator.maintenance.unreach`) next to every `reachable` state
